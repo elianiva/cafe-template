@@ -5,10 +5,9 @@ import * as Effect from 'effect/Effect'
 import * as Layer from 'effect/Layer'
 import { API_PREFIX } from '@template/rpc'
 
+// The Sentry SDK in the API and website Workers needs AsyncLocalStorage. Since
+// 2026-08-04, `nodejs_compat` is on by default, and workerd refuses the flag.
 const compatibility = { date: '2026-10-08' }
-// The Sentry SDK in the API and website Workers needs AsyncLocalStorage, which
-// `nodejs_compat` gives.
-const sentryCompatibility = { ...compatibility, flags: ['nodejs_compat'] }
 
 /**
  * Sentry is optional. The browser inlines the DSN at build time; the Workers
@@ -90,7 +89,7 @@ export default Alchemy.Stack(
       dev: { port: 1337 },
       env: { ...sentryEnv },
       ...apiBuild,
-      compatibility: sentryCompatibility,
+      compatibility,
       observability,
       // The website reaches the API through its service binding only. Remove
       // this when the API needs its own public URL or custom domain.
@@ -102,7 +101,7 @@ export default Alchemy.Stack(
       dev: { port: 5173 },
       env: { API: ApiWorker, ...sentryEnv, ...rateLimits },
       assets: { notFoundHandling: 'single-page-application', runWorkerFirst: [`${API_PREFIX}/*`] },
-      compatibility: sentryCompatibility,
+      compatibility,
       observability,
     })
 

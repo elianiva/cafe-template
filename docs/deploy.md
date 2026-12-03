@@ -100,7 +100,7 @@ const Website = Cloudflare.Website.Vite('Website', {
       redirects: ['www.example.com'],
     },
   }),
-  compatibility: sentryCompatibility,
+  compatibility,
   observability,
 })
 ```

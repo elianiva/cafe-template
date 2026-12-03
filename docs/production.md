@@ -15,8 +15,7 @@ Sentry is wired into the browser and both Workers:
   logger. It keeps `ApiError` out of the issue stream because a declared answer
   is not a fault.
 - Both Worker entries wrap `fetch` with `Sentry.withSentry`.
-- `alchemy.run.ts` adds `nodejs_compat`, passes the DSN and release to the
-  Workers, and runs the Rollup plugin that uploads API source maps.
+- `alchemy.run.ts` passes the DSN and release to the Workers, and runs the Rollup plugin that uploads API source maps.
 - `apps/web/vite.config.ts` uploads the browser source maps when
   `SENTRY_AUTH_TOKEN` is set.
 

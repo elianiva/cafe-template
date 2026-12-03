@@ -6,7 +6,7 @@ allowBuilds:
   workerd: true
 overrides:
   effect: 4.2.0
-  workerd: 1.20261008.1
+  workerd: 1.20261117.1
 minimumReleaseAgeExclude:
   - vite-plus@1.9.0
   - '@voidzero-dev/vite-plus-darwin-arm64@1.9.0'

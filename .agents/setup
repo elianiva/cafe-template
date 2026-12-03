@@ -82,7 +82,7 @@ pnpm install --frozen-lockfile --prefer-offline
 
 step 'Verify the workspace tooling'
 test -x node_modules/.bin/tsrs
-test -x node_modules/.bin/effect-tsrs
+test -x node_modules/.bin/effect-tsgo
 pnpm exec lefthook install >/dev/null
 
 printf '\nSetup finished in %ss.\n' "$(( $(date +%s) - started_at ))"
