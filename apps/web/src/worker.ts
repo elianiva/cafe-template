@@ -11,6 +11,7 @@ interface RateLimitBinding {
 
 interface Environment {
   readonly API: ApiBinding
+  readonly ASSETS: ApiBinding
   /** Declared in `alchemy.run.ts`. Local dev without it allows everything. */
   readonly RATE_LIMIT_API?: RateLimitBinding
   /** Without a DSN the Sentry SDK stays off. */
@@ -35,7 +36,22 @@ const tooMany = (): Response =>
   })
 
 /**
- * Only requests under the API prefix reach this module (see `runWorkerFirst`
+ * A page loaded before a deploy can ask for a hashed file the deploy removed. The miss must not
+ * keep the `immutable` header from `_headers`, or edges and browsers keep it for a year. Vite
+ * puts no HTML under `/assets/`, so an HTML answer is the SPA fallback and counts as a miss.
+ */
+const hashedAsset = async (request: Request, env: Environment): Promise<Response> => {
+  const response = await env.ASSETS.fetch(request)
+  const html = response.headers.get('Content-Type')?.startsWith('text/html') ?? false
+  if ((response.ok && !html) || response.status === 304) return response
+  return new Response('Not found.', {
+    status: 404,
+    headers: { 'Cache-Control': 'no-store', 'Content-Type': 'text/plain; charset=utf-8' },
+  })
+}
+
+/**
+ * Only requests under `/assets/` and the API prefix reach this module (see `runWorkerFirst`
  * in `alchemy.run.ts`). Every other path is served from the static assets.
  */
 export default Sentry.withSentry(
@@ -50,6 +66,7 @@ export default Sentry.withSentry(
     // The incoming request carries the browser's trace headers. The service binding passes the
     // same headers on, so one trace covers the browser and both Workers.
     async fetch(request: Request, env: Environment): Promise<Response> {
+      if (new URL(request.url).pathname.startsWith('/assets/')) return hashedAsset(request, env)
       const ip = request.headers.get('CF-Connecting-IP') ?? 'unknown'
       if (!(await allowed(env.RATE_LIMIT_API, ip))) return tooMany()
       return env.API.fetch(request)

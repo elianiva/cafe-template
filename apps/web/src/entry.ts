@@ -8,6 +8,14 @@ import './styles.css'
 // First, so errors while the app boots are caught too.
 startSentry()
 
+// A deploy replaces the hashed chunks, so a page loaded before it can fail to import one.
+// Reload once per session to fetch the new ones.
+addEventListener('vite:preloadError', () => {
+  if (sessionStorage.getItem('chunk-reload') !== null) return
+  sessionStorage.setItem('chunk-reload', '1')
+  location.reload()
+})
+
 const App = Layer.suspend(() =>
   BrowserHost.mount(Main, {}, document.getElementById('root')!, {
     fallback: (_failure, h) =>

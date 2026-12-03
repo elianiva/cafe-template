@@ -1,7 +1,9 @@
 name: CI
 
 on:
+  # A pull request runs its own CI, so a branch push does not run it twice.
   push:
+    branches: [main]
   pull_request:
 
 concurrency:

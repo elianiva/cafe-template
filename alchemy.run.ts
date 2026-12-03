@@ -100,7 +100,10 @@ export default Alchemy.Stack(
       main: 'src/worker.ts',
       dev: { port: 5173 },
       env: { API: ApiWorker, ...sentryEnv, ...rateLimits },
-      assets: { notFoundHandling: 'single-page-application', runWorkerFirst: [`${API_PREFIX}/*`] },
+      assets: {
+        notFoundHandling: 'single-page-application',
+        runWorkerFirst: [`${API_PREFIX}/*`, '/assets/*'],
+      },
       compatibility,
       observability,
     })
