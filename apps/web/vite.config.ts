@@ -1,3 +1,4 @@
+import pandacss from '@pandacss/vite'
 import { sentryVitePlugin } from '@sentry/vite-plugin'
 import { defineConfig } from 'vite'
 
@@ -12,6 +13,7 @@ export default defineConfig({
   // never into the deployed assets: hidden maps carry no link in the bundle.
   build: { sourcemap: uploads ? 'hidden' : false },
   plugins: [
+    pandacss(),
     // Last, so it sees the final bundle.
     uploads
       ? sentryVitePlugin({

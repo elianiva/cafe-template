@@ -8,6 +8,7 @@ const ignored = [
   'node_modules/**',
   'dist/**',
   'coverage/**',
+  '**/styled-system/**',
 ]
 
 export default defineConfig({

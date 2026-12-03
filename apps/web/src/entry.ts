@@ -1,6 +1,6 @@
 import { Effect, Layer } from 'effect'
 import { BrowserHost } from 'effect/ui/html'
-import { Main } from './app/main.ts'
+import { Main, styles } from './app/main.ts'
 import { ApiRpc } from './platform/rpc.ts'
 import { crashReporter, slowReporter, startSentry, tracerLayer } from './platform/sentry.ts'
 import './styles.css'
@@ -20,7 +20,7 @@ const App = Layer.suspend(() =>
   BrowserHost.mount(Main, {}, document.getElementById('root')!, {
     fallback: (_failure, h) =>
       h.main
-        .class('page')
+        .class(styles.page)
         .children(
           h.h1.children('Something went wrong.'),
           h.p.children('Reload the page to retry.'),

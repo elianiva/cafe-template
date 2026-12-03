@@ -2,6 +2,7 @@ packages:
   - apps/*
   - packages/*
 allowBuilds:
+  '@parcel/watcher': false
   lefthook: true
   workerd: true
 overrides:

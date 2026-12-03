@@ -4,7 +4,7 @@
   "license": "GPL-3.0-or-later",
   "type": "module",
   "scripts": {
-    "prepare": "lefthook install",
+    "prepare": "pnpm --filter @template/web codegen && lefthook install",
     "dev": "alchemy dev",
     "build": "turbo run build",
     "check": "vp check",

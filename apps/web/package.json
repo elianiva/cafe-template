@@ -2,7 +2,11 @@
   "name": "@template/web",
   "private": true,
   "type": "module",
+  "imports": {
+    "#styled-system/*": "./styled-system/*/index.js"
+  },
   "scripts": {
+    "codegen": "panda codegen",
     "build": "vite build",
     "typecheck": "effect-tsgo tsrs --noEmit -p tsconfig.json",
     "test": "vitest run"
@@ -16,6 +20,10 @@
     "vite": "8.4.1"
   },
   "devDependencies": {
+    "@pandacss/dev": "2.6.0",
+    "@pandacss/preset-base": "2.6.0",
+    "@pandacss/preset-panda": "2.6.0",
+    "@pandacss/vite": "2.6.0",
     "@sentry/vite-plugin": "11.23.0"
   }
 }

@@ -1,23 +1,30 @@
 # Tooling
 
-| Tool                       | Owns                                                                           |
-| -------------------------- | ------------------------------------------------------------------------------ |
-| pnpm                       | Workspace installation and package linking                                     |
-| Turborepo                  | Cached build, typecheck, and test task graph                                   |
-| Vite+ (`vp`)               | Root formatting/lint configuration and unified checks                          |
-| Oxfmt                      | Formatting engine used by Vite+                                                |
-| Oxlint                     | Lint engine used by Vite+                                                      |
-| Vite                       | Web app bundler, integrated into Alchemy's website dev/deploy flow             |
-| Alchemy                    | Local Cloudflare development and deployment through the root `alchemy.run.ts`  |
-| Vitest                     | Unit and integration tests                                                     |
-| `tsrs`                     | TypeScript 7 compiler for type checking and Oxlint's type-aware rules          |
-| `@effect/tsgo`             | `effect-tsgo tsrs`: `tsrs` patched with Effect diagnostics in `pnpm typecheck` |
-| `@effect/language-service` | Effect diagnostics config and editor support, including `allowedUnstableApis`  |
-| Sentry                     | Browser and Worker errors, traces, profiles, and hidden source-map upload      |
+| Tool                       | Owns                                                                                  |
+| -------------------------- | ------------------------------------------------------------------------------------- |
+| pnpm                       | Workspace installation and package linking                                            |
+| Turborepo                  | Cached build, typecheck, and test task graph                                          |
+| Vite+ (`vp`)               | Root formatting/lint configuration and unified checks                                 |
+| Oxfmt                      | Formatting engine used by Vite+                                                       |
+| Oxlint                     | Lint engine used by Vite+                                                             |
+| Vite                       | Web app bundler, integrated into Alchemy's website dev/deploy flow                    |
+| Alchemy                    | Local Cloudflare development and deployment through the root `alchemy.run.ts`         |
+| Vitest                     | Unit and integration tests                                                            |
+| `tsrs`                     | TypeScript 7 compiler for type checking and Oxlint's type-aware rules                 |
+| `@effect/tsgo`             | `effect-tsgo tsrs`: `tsrs` patched with Effect diagnostics in `pnpm typecheck`        |
+| `@effect/language-service` | Effect diagnostics config and editor support, including `allowedUnstableApis`         |
+| Panda CSS                  | Styles in `apps/web`: `css()` calls, design tokens, and the generated `styled-system` |
+| Sentry                     | Browser and Worker errors, traces, profiles, and hidden source-map upload             |
 
 Use `pnpm check` for the Vite+ checks. Use `pnpm typecheck`, `pnpm test`, and `pnpm build` for Turbo tasks. Do not add standalone Prettier or ESLint configurations alongside Vite+.
 
 Dependencies are pinned to exact versions in workspace manifests and `pnpm-lock.yaml`. Keep Effect on one version across the workspace. The repository targets Node.js 26, which matches CI and `.node-version`. `effect/ui` is experimental and ships inside `effect`, so review the Effect release notes and run the web tests when upgrading Effect.
+
+## Styling
+
+`apps/web/panda.config.ts` holds the design tokens and global styles. Write component styles with `css()` from `#styled-system/css`. Panda extracts each literal style object at build time, so pass it values it can read statically.
+
+`panda codegen` writes `apps/web/styled-system`, which is gitignored. The root `prepare` script runs it on install, and the Vite plugin runs it again during dev and build. Run `pnpm --filter @template/web codegen` after you change the config outside the dev server.
 
 ## TypeScript and unstable Effect APIs
 

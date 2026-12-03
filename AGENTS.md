@@ -17,6 +17,7 @@ This repository is a pnpm monorepo for an Effect + Effect UI application deploye
 - A context depends on the store interface it defines. Implement it in `apps/backend/src/platform`; compose it in `apps/backend/src/handler.ts`.
 - Keep unstable Effect APIs inside the tsconfig allowlist for their file. See `docs/guardrails.md` before you widen one.
 - Use Effect UI Query (`effect/ui`) for retained remote data. Loading and revalidation decisions belong in Effect UI components. Every `effect/ui` module is unstable; `apps/web/tsconfig.json` allows it under `src/`.
+- Style the web app with Panda CSS: `css()` from `#styled-system/css`, with tokens in `apps/web/panda.config.ts`. Do not add global CSS rules to `src/styles.css`; it only declares Panda's layers.
 - Add a workspace package only for a real reusable or independently owned boundary.
 - Keep Cloudflare services out of the starter unless a concrete feature needs them.
 - Sentry lives at the app edges: the browser platform module, the Worker entries, and the Effect layers in `handler.ts`. Contexts use `Effect.withSpan` and never import Sentry. `ApiError` stays out of the issue stream.
