@@ -22,7 +22,7 @@ const importsBackend =
 
 /** The contract is shared by both apps, so it must not depend on either. */
 const importsApp =
-  /(?:\bfrom\s+|\bimport\s*\(?\s*)['"](?:@template\/(?:web|backend|reference)|(?:\.{1,2}\/)+apps\/)/
+  /(?:\bfrom\s+|\bimport\s*\(?\s*)['"](?:@template\/(?:web|backend)|(?:\.{1,2}\/)+apps\/)/
 
 /** The browser must not import a host adapter. Sentry is a browser SDK, so it is allowed. */
 const importsAdapter =

@@ -1,10 +1,8 @@
 import * as Sentry from '@sentry/cloudflare'
-import { SentryEffectLogger, SentryEffectTracer } from '@sentry/effect'
+import { layerLogger, layerTracer } from '@sentry/effect'
 import { Cause, ErrorReporter, Schema } from 'effect'
 import * as HttpRouter from 'effect/http/HttpRouter'
 import * as Layer from 'effect/Layer'
-import * as Logger from 'effect/Logger'
-import * as Tracer from 'effect/Tracer'
 import { RpcSerialization, RpcServer } from 'effect/rpc'
 import { Api, ApiError, RPC_PATH } from '@template/rpc'
 import { SystemHandlers } from './contexts/system/handlers.ts'
@@ -42,11 +40,7 @@ const SentryErrors = ErrorReporter.layer(
 )
 
 /** Effect spans become Sentry spans, and Effect logs reach Sentry next to the console. */
-const SentryLive = Layer.mergeAll(
-  SentryErrors,
-  Layer.succeed(Tracer.Tracer, SentryEffectTracer),
-  Logger.layer([SentryEffectLogger], { mergeWithExisting: true }),
-)
+const SentryLive = Layer.mergeAll(SentryErrors, layerTracer, layerLogger)
 
 /**
  * The dependencies the RPC surface needs. Each context contributes one handler

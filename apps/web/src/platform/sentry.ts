@@ -1,9 +1,8 @@
 import * as Sentry from '@sentry/browser'
-import { SentryEffectTracer } from '@sentry/effect/client'
-import { Layer, Option, Tracer } from 'effect'
-import { Runtime } from 'foldkit'
+import { layerTracer } from '@sentry/effect/client'
+import { Cause, Layer } from 'effect'
+import { MessageLog, Renderer } from 'effect/ui'
 import { API_PREFIX } from '@template/rpc'
-import type { Message, Model } from '../app/main.ts'
 
 /**
  * Errors, traces, and profiles for the browser. Nothing starts without a DSN,
@@ -31,39 +30,50 @@ export const startSentry = (): void => {
   })
 }
 
-/** Foldkit calls this after the runtime stops, before it paints the crash view. */
-export const reportCrash = ({ error, message }: Runtime.CrashContext<Model, Message>): void => {
-  if (!DSN) return
-  Sentry.captureException(error, {
-    level: 'fatal',
-    tags: {
-      message: Option.match(message, { onNone: () => 'none', onSome: (value) => value._tag }),
-    },
-  })
-}
+/**
+ * The runtime logs every failed instance to the message log. This sink reports
+ * each one to Sentry and ignores the rest, so a healthy app costs nothing. The
+ * message tag says which gesture crashed `update`.
+ */
+export const crashReporter: Layer.Layer<never> = Layer.succeed(MessageLog.MessageLog, {
+  enabled: true,
+  record: (entry) => {
+    if (!DSN || entry._tag !== 'Failed') return
+    Sentry.captureException(Cause.squash(entry.cause), {
+      level: 'fatal',
+      tags: {
+        component: entry.component.definition.name,
+        failedIn: entry.in,
+        message:
+          entry.update !== undefined &&
+          typeof entry.update.message === 'object' &&
+          entry.update.message !== null &&
+          '_tag' in entry.update.message
+            ? String(entry.update.message._tag)
+            : 'none',
+      },
+    })
+  },
+})
 
 /**
- * Foldkit measures update, view, and patch against a budget and calls this only
- * for a phase over it. A healthy frame costs nothing. The Message tag says which
- * gesture was slow.
+ * Effect UI measures update, view, and flush against a budget and calls this
+ * only for a phase over it. A healthy frame costs nothing.
  */
-export const reportSlow = (context: Runtime.SlowContext<Model, Message>): void => {
-  // An `onSlow` callback replaces Foldkit's console warning, so keep it in development.
-  if (!import.meta.env.PROD) Runtime.defaultSlowCallback(context as never)
-  if (!DSN) return
-  const message =
-    context._tag === 'Update'
-      ? context.message._tag
-      : context._tag === 'SubscriptionDependencies'
-        ? context.subscriptionKey
-        : Option.match(context.message, { onNone: () => 'none', onSome: (value) => value._tag })
-  Sentry.metrics.distribution('foldkit.slow_ms', context.durationMs, {
-    unit: 'millisecond',
-    attributes: { phase: context._tag, message },
-  })
-}
+export const slowReporter: Layer.Layer<never> = Renderer.slowPhases({
+  update: '8 millis',
+  view: '16 millis',
+  flush: '32 millis',
+  onSlow: (slow) => {
+    // This callback replaces any console output, so keep a warning in development.
+    if (!import.meta.env.PROD) console.warn('Slow', slow.phase, slow.duration)
+    if (!DSN) return
+    Sentry.metrics.distribution('effect_ui.slow_ms', slow.duration, {
+      unit: 'millisecond',
+      attributes: { phase: slow.phase },
+    })
+  },
+})
 
 /** Effect spans become Sentry spans. Without a DSN the layer is empty. */
-export const tracerLayer: Layer.Layer<never> = DSN
-  ? Layer.succeed(Tracer.Tracer, SentryEffectTracer)
-  : Layer.empty
+export const tracerLayer: Layer.Layer<never> = DSN ? layerTracer : Layer.empty

@@ -1,21 +1,51 @@
 packages:
   - apps/*
   - packages/*
-  - examples/*
 allowBuilds:
   lefthook: true
   workerd: true
 overrides:
-  effect: 4.1.4
+  effect: 4.2.0
   workerd: 1.20261008.1
 minimumReleaseAgeExclude:
-  - vite-plus@1.7.0
-  - '@voidzero-dev/vite-plus-darwin-arm64@1.7.0'
-  - '@voidzero-dev/vite-plus-darwin-x64@1.7.0'
-  - '@voidzero-dev/vite-plus-linux-arm64-gnu@1.7.0'
-  - '@voidzero-dev/vite-plus-linux-arm64-musl@1.7.0'
-  - '@voidzero-dev/vite-plus-linux-x64-gnu@1.7.0'
-  - '@voidzero-dev/vite-plus-linux-x64-musl@1.7.0'
-  - '@voidzero-dev/vite-plus-win32-arm64-msvc@1.7.0'
-  - '@voidzero-dev/vite-plus-win32-x64-msvc@1.7.0'
-  - '@voidzero-dev/vite-plus-core@8.3.8000'
+  - vite-plus@1.9.0
+  - '@voidzero-dev/vite-plus-darwin-arm64@1.9.0'
+  - '@voidzero-dev/vite-plus-darwin-x64@1.9.0'
+  - '@voidzero-dev/vite-plus-linux-arm64-gnu@1.9.0'
+  - '@voidzero-dev/vite-plus-linux-arm64-musl@1.9.0'
+  - '@voidzero-dev/vite-plus-linux-x64-gnu@1.9.0'
+  - '@voidzero-dev/vite-plus-linux-x64-musl@1.9.0'
+  - '@voidzero-dev/vite-plus-win32-arm64-msvc@1.9.0'
+  - '@voidzero-dev/vite-plus-win32-x64-msvc@1.9.0'
+  - '@voidzero-dev/vite-plus-core@8.4.0'
+  - '@alchemy.run/acme@2.0.0-beta.88'
+  - '@alchemy.run/cloudflare-runtime@2.0.0-beta.88'
+  - '@alchemy.run/cloudflare@2.0.0-beta.88'
+  - '@alchemy.run/docker@2.0.0-beta.88'
+  - '@alchemy.run/node-utils@2.0.0-beta.88'
+  - '@alchemy.run/sql@2.0.0-beta.88'
+  - '@distilled.cloud/acme@1.0.0-rc.23'
+  - '@distilled.cloud/aws4signer@1.0.0-rc.23'
+  - '@distilled.cloud/aws@1.0.0-rc.23'
+  - '@distilled.cloud/cloudflare@1.0.0-rc.23'
+  - '@distilled.cloud/core@1.0.0-rc.23'
+  - '@distilled.cloud/iceberg@1.0.0-rc.23'
+  - '@distilled.cloud/s3@1.0.0-rc.23'
+  - '@tsrs/darwin-arm64@7.1.0-beta.tsrs9'
+  - '@tsrs/darwin-x64@7.1.0-beta.tsrs9'
+  - '@tsrs/linux-arm64-gnu@7.1.0-beta.tsrs9'
+  - '@tsrs/linux-arm64-musl@7.1.0-beta.tsrs9'
+  - '@tsrs/linux-x64-gnu@7.1.0-beta.tsrs9'
+  - '@tsrs/linux-x64-musl@7.1.0-beta.tsrs9'
+  - '@tsrs/win32-arm64@7.1.0-beta.tsrs9'
+  - '@tsrs/win32-x64@7.1.0-beta.tsrs9'
+  - alchemy@2.0.0-beta.88
+  - tsrs@7.1.0-beta.tsrs9
+  - '@effect/tsgo-darwin-arm64@0.74.4'
+  - '@effect/tsgo-darwin-x64@0.74.4'
+  - '@effect/tsgo-linux-arm64@0.74.4'
+  - '@effect/tsgo-linux-arm@0.74.4'
+  - '@effect/tsgo-linux-x64@0.74.4'
+  - '@effect/tsgo-win32-arm64@0.74.4'
+  - '@effect/tsgo-win32-x64@0.74.4'
+  - '@effect/tsgo@0.74.4'

@@ -1,10 +1,10 @@
 # Cafe
 
-Cloudflare · Alchemy · Foldkit · Effect.
+Cloudflare · Alchemy · Effect UI · Effect.
 
 A strict, extensible full-stack starter for Cloudflare Workers, Alchemy,
-Foldkit, and Effect. Cloudflare runs the code, Alchemy owns the infrastructure,
-Foldkit owns the UI, and Effect owns the server and the shared contract.
+Effect UI, and Effect. Cloudflare runs the code, Alchemy owns the infrastructure,
+Effect UI owns the browser, and Effect owns the server and the shared contract.
 
 The website and the API are separate apps. Alchemy composes them into one
 deployment, with a service binding routing same-origin API requests to the
@@ -12,7 +12,7 @@ backend.
 
 The starter also includes:
 
-- A Foldkit RPC client that is already wired into the app.
+- An Effect RPC client that is already wired into the app.
 - Sentry errors, traces, and profiles in the browser, and errors and traces in
   both Workers. Without a DSN the SDK stays off.
 - A per-IP rate limit at the website Worker that fails open.
@@ -20,10 +20,9 @@ The starter also includes:
 
 ## Apps and packages
 
-- `apps/web` — Foldkit application, website Worker, and static assets.
+- `apps/web` — Effect UI application, website Worker, and static assets.
 - `apps/backend` — Effect RPC handlers, the API Worker entry, and the platform adapters.
 - `packages/rpc` — the wire contract: RPC groups, schemas, declared errors, and the API path prefix.
-- `examples/reference` — a complete Foldkit Query to RPC example, deployed only to the `reference` stage.
 
 ## Get started
 
@@ -34,11 +33,7 @@ pnpm install
 pnpm dev
 ```
 
-The default Alchemy stack creates the website and API Workers. The reference application uses the same root Alchemy entrypoint with a separate stage:
-
-```sh
-pnpm dev:reference
-```
+The Alchemy stack creates the website and API Workers.
 
 ## Make it yours
 
@@ -99,7 +94,6 @@ The API Worker has no `workers.dev` URL. The website reaches it through its serv
 - Read [Recipes](docs/recipes.md) for a D1-backed store and a new binding.
 - Read [Production](docs/production.md) for headers, rate limits, error reporting, and launch checks.
 - Read [Deploy](docs/deploy.md) for the first deploy and the manual CI workflow.
-- The reference example is intentionally kept separate from the starter UI. Copy patterns from it; do not move its demo behavior into the default app by default.
 
 ## License
 

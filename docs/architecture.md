@@ -5,7 +5,7 @@
 `apps/web` and `apps/backend` are separate deployable applications. The browser sends requests to the website origin. The website Worker forwards `/api/*` requests to the API Worker through an Alchemy-managed service binding. Alchemy deploys both Workers in one stack.
 
 ```text
-Browser / Foldkit
+Browser / Effect UI
        │ same-origin /api/rpc
        ▼
 Website Worker ── service binding ──► API Worker
@@ -17,7 +17,7 @@ Website Worker ── service binding ──► API Worker
                                       packages/rpc
 ```
 
-The service binding is a deployment concern. Business handlers must not depend on Cloudflare types or bindings. The root `alchemy.run.ts` owns all resource declarations and selects the default website or reference example by Alchemy stage (`reference` selects the example). Each app exposes a plain `src/worker.ts` runtime entry module; these modules do not import Alchemy or declare infrastructure.
+The service binding is a deployment concern. Business handlers must not depend on Cloudflare types or bindings. The root `alchemy.run.ts` owns all resource declarations. Each app exposes a plain `src/worker.ts` runtime entry module; these modules do not import Alchemy or declare infrastructure.
 
 ## Request routing
 
@@ -56,19 +56,17 @@ The browser sends trace headers to `/api/` only. The website Worker passes them 
 
 ## Code ownership
 
-- `apps/web/src/app` owns the Foldkit application. Remote data belongs in Foldkit Query submodels. Update handlers decide when to load or revalidate them. `apps/web/src/platform` owns the RPC client and the browser Sentry setup.
+- `apps/web/src/app` owns the Effect UI application. Remote data belongs in Effect UI queries, which components declare and the runtime caches. `apps/web/src/platform` owns the RPC client and the browser Sentry setup.
 - `apps/backend/src/contexts` is the home for server-side bounded contexts as product vocabulary is discovered. Do not pre-invent product domains in the scaffold.
 - `apps/backend/src/platform` owns host adapters: D1 queries, Durable Objects, R2 reads, and the structural types they expose.
 - `apps/backend/src/handler.ts` owns RPC composition and the Sentry Effect layers. `apps/backend/src/worker.ts` is the runtime entry that wraps the handler with Sentry.
 - `packages/rpc` owns the public wire contract only: Effect RPC groups, request/response schemas, declared errors, and the API path prefix.
-- `examples/reference` shows a complete Query-to-RPC path in a separate website app. It keeps its own RPC client because it deploys separately; `apps/web/src/platform/rpc.ts` is the client the default app uses. Run it with `pnpm dev:reference`, which uses the root Alchemy entrypoint with the `reference` stage; it is deliberately excluded from the default stack.
 
 ## Dependency direction
 
 ```text
 apps/web ─────────► packages/rpc
 apps/backend ─────► packages/rpc
-examples/reference ► packages/rpc
 ```
 
 The web app must not import backend implementation modules. The RPC package must not import either app. A backend context must not import `apps/backend/src/platform`; it depends on its own store interface. Share the wire contract and the store interface, not internal models.

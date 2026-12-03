@@ -89,7 +89,7 @@ Only the `prod` stage should attach the public domain. Add it to the `Website`
 resource in `alchemy.run.ts`:
 
 ```ts
-const Website = Cloudflare.Website.Foldkit('Website', {
+const Website = Cloudflare.Website.Vite('Website', {
   rootDir: 'apps/web',
   main: 'src/worker.ts',
   env: { API: ApiWorker, ...sentryEnv, ...rateLimits },

@@ -7,8 +7,12 @@
         "name": "@effect/language-service",
         "overrides": [
           {
+            "include": ["src/**/*.ts"],
+            "options": { "allowedUnstableApis": ["effect/ui"] }
+          },
+          {
             "include": ["src/platform/**/*.ts"],
-            "options": { "allowedUnstableApis": ["effect/rpc"] }
+            "options": { "allowedUnstableApis": ["effect/ui", "effect/rpc", "effect/http"] }
           }
         ]
       }

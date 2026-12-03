@@ -48,15 +48,12 @@ domain. Use that endpoint as the shape for your own.
    client's layer:
 
    ```ts
-   const application = Runtime.makeApplication({
-     // ...
-     resources: ApiRpc.layer,
-   })
+   Layer.mergeAll(App, ApiRpc.layer, tracerLayer)
    ```
 
-5. Keep remote data in a Foldkit Query submodel, as
-   `examples/reference/src/query-example.ts` does. Update handlers decide when to
-   load or revalidate; views read the query.
+5. Keep remote data in an Effect UI query. A component declares it, the runtime
+   fetches and caches it, and the view reads it as an `AsyncResult`. Read
+   `node_modules/effect/ai-docs/src/90_ui/04_data/LLMS.md` for the pattern.
 
 ## Errors
 
@@ -66,8 +63,8 @@ throw, and do not invent a new error shape at the edge: a client cannot type wha
 the contract does not declare.
 
 The client sees two sources of failure: the declared `ApiError` and the
-transport-level `RpcClientError` from `effect/rpc`. The reference app maps the
-transport error into `ApiError`, which leaves the view with one type:
+transport-level `RpcClientError` from `effect/rpc`. Map the
+transport error into `ApiError` in the client call, which leaves the view with one type:
 
 ```ts
 Effect.mapError((error) =>
@@ -146,6 +143,3 @@ keeps both apps out of the wire contract.
 `pnpm typecheck` also rejects unstable Effect APIs outside their tsconfig
 allowlist. If a new file needs one, add the narrowest matching entry to that
 package's tsconfig, as [Guardrails](guardrails.md) describes.
-
-For the finished version of this path, read
-[`examples/reference`](../examples/reference/README.md).

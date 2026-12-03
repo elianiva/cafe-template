@@ -1,4 +1,3 @@
-import { foldkit } from '@foldkit/vite-plugin'
 import { sentryVitePlugin } from '@sentry/vite-plugin'
 import { defineConfig } from 'vite'
 
@@ -13,7 +12,6 @@ export default defineConfig({
   // never into the deployed assets: hidden maps carry no link in the bundle.
   build: { sourcemap: uploads ? 'hidden' : false },
   plugins: [
-    foldkit(),
     // Last, so it sees the final bundle.
     uploads
       ? sentryVitePlugin({
@@ -28,5 +26,5 @@ export default defineConfig({
         })
       : null,
   ],
-  resolve: { dedupe: ['effect', 'foldkit'] },
+  resolve: { dedupe: ['effect'] },
 })

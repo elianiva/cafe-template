@@ -1,59 +1,53 @@
 import { Schema } from 'effect'
-import { Runtime, Update } from 'foldkit'
-import type { Document, HtmlBuilder } from 'foldkit/html'
-import { defineMessageUnion } from 'foldkit/message'
-import { modifyFields } from 'foldkit/struct'
+import { UiSchema } from 'effect/ui'
+import { Head } from 'effect/ui'
+import { Html } from 'effect/ui/html'
 
-export const Model = Schema.Struct({ ready: Schema.Boolean })
-export type Model = typeof Model.Type
-
-export const Message = defineMessageUnion({
+export const Message = UiSchema.TaggedEnum({
   ClickedContinue: {},
 })
 export type Message = typeof Message.Type
 
-export const init: Runtime.ApplicationInit<Model, Message> = () => ({
-  model: Model.make({ ready: false }),
-})
-
-export const update = (model: Model, message: Message) =>
-  Message.match<Update.Return<Model, Message>>(message, {
-    ClickedContinue: () => ({
-      model: modifyFields(model, { ready: () => true }),
-    }),
-  })
-
-export const view = (model: Model, h: HtmlBuilder<Message>): Document => ({
-  title: 'Effect + Foldkit template',
-  body: h.main(
-    [h.Class('page')],
-    [
-      h.p([h.Class('eyebrow')], ['EFFECT · FOLDKIT · CLOUDFLARE']),
-      h.h1([], ['Your application starts here.']),
-      h.p(
-        [h.Class('description')],
-        [
-          model.ready
-            ? 'The web app is ready for your product domains.'
-            : 'The web and API Workers are separate apps, composed by Alchemy.',
-        ],
+export const Main = Html.component({
+  name: 'Main',
+  props: Schema.Struct({}),
+  model: Schema.Struct({ ready: Schema.Boolean }),
+  message: Message,
+}).make({
+  init: () => ({ ready: false }),
+  update: {
+    ClickedContinue: ($) => $.evolve({ ready: true }),
+  },
+  head: () => [Head.title('Effect UI template')],
+  view: (h, model) =>
+    h.main
+      .class('page')
+      .children(
+        h.p.class('eyebrow').children('EFFECT · EFFECT UI · CLOUDFLARE'),
+        h.h1.children('Your application starts here.'),
+        h.p
+          .class('description')
+          .children(
+            model.ready
+              ? 'The web app is ready for your product domains.'
+              : 'The web and API Workers are separate apps, composed by Alchemy.',
+          ),
+        h.section
+          .class('card')
+          .children(
+            h.h2.children('A clean starting point'),
+            h.p.children('Use the RPC client in platform/rpc.ts to load data from the API Worker.'),
+            model.ready
+              ? h.p
+                  .class('status')
+                  .attr('role', 'status')
+                  .attr('aria-live', 'polite')
+                  .children('Message handled. The update function returned a new model.')
+              : h.button
+                  .class('action')
+                  .attr('type', 'button')
+                  .on('click', Message.ClickedContinue())
+                  .children('Run the update loop'),
+          ),
       ),
-      h.section(
-        [h.Class('card')],
-        [
-          h.h2([], ['A clean starting point']),
-          h.p([], ['Use the reference example to explore the RPC and Foldkit Query flow.']),
-          model.ready
-            ? h.p(
-                [h.Class('status'), h.Role('status'), h.AriaLive('polite')],
-                ['Message handled. The update function returned a new model.'],
-              )
-            : h.button(
-                [h.Class('action'), h.Type('button'), h.OnClick(Message.ClickedContinue())],
-                ['Run the update loop'],
-              ),
-        ],
-      ),
-    ],
-  ),
 })

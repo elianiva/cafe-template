@@ -3,13 +3,13 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "typecheck": "tsrs --noEmit -p tsconfig.json && effect-tsrs diagnostics --strict --project tsconfig.json",
+    "typecheck": "effect-tsgo tsrs --noEmit -p tsconfig.json",
     "test": "vitest run"
   },
   "dependencies": {
-    "@sentry/cloudflare": "11.11.0",
-    "@sentry/effect": "11.11.0",
+    "@sentry/cloudflare": "11.23.0",
+    "@sentry/effect": "11.23.0",
     "@template/rpc": "workspace:*",
-    "effect": "4.1.4"
+    "effect": "4.2.0"
   }
 }

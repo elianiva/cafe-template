@@ -81,10 +81,9 @@ const state = Layer.unwrap(
 )
 
 export default Alchemy.Stack(
-  'effect-foldkit-template',
+  'effect-ui-template',
   { providers: Cloudflare.providers(), state },
   Effect.gen(function* () {
-    const stage = yield* Alchemy.Stack.use((stack) => Effect.succeed(stack.stage))
     const ApiWorker = Cloudflare.Worker('Api', {
       main: './apps/backend/src/worker.ts',
       // A stable local URL for the service binding. The website takes 5173.
@@ -97,12 +96,12 @@ export default Alchemy.Stack(
       // this when the API needs its own public URL or custom domain.
       workersDev: false,
     })
-    const Website = Cloudflare.Website.Foldkit('Website', {
-      rootDir: stage === 'reference' ? 'examples/reference' : 'apps/web',
+    const Website = Cloudflare.Website.Vite('Website', {
+      rootDir: 'apps/web',
       main: 'src/worker.ts',
       dev: { port: 5173 },
       env: { API: ApiWorker, ...sentryEnv, ...rateLimits },
-      assets: { runWorkerFirst: [`${API_PREFIX}/*`] },
+      assets: { notFoundHandling: 'single-page-application', runWorkerFirst: [`${API_PREFIX}/*`] },
       compatibility: sentryCompatibility,
       observability,
     })

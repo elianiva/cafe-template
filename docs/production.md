@@ -10,7 +10,7 @@ review before real traffic.
 Sentry is wired into the browser and both Workers:
 
 - `apps/web/src/platform/sentry.ts` starts the browser SDK, reports crashes and
-  slow Foldkit phases, and turns Effect spans into Sentry spans.
+  slow Effect UI phases, and turns Effect spans into Sentry spans.
 - `apps/backend/src/handler.ts` provides the Effect error reporter, tracer, and
   logger. It keeps `ApiError` out of the issue stream because a declared answer
   is not a fault.
@@ -40,8 +40,7 @@ choice through the service binding, and profiles 5% of sessions.
 
 Tune the CSP when you add a font, an image host, or a script. The default
 `connect-src` already allows Sentry ingest; remove it when you remove Sentry.
-Keep `frame-ancestors 'none'` unless you embed the app. The reference app has its
-own `_headers` and a `robots.txt` that blocks indexing.
+Keep `frame-ancestors 'none'` unless you embed the app.
 
 ## Rate limits
 
@@ -58,9 +57,10 @@ limit when the app makes more than a handful of API calls a minute.
 ## Error reporting
 
 `apps/web/src/entry.ts` calls `startSentry()` before the runtime starts, then
-passes `reportCrash` and `reportSlow` to Foldkit. A crash paints Foldkit's crash
-view and reaches Sentry with the Message tag. A slow phase is sent as a
-`foldkit.slow_ms` distribution.
+provides `crashReporter` and `slowReporter` next to the mounted app. A failed
+component reaches Sentry with its component name and Message tag, and the root
+`fallback` paints a plain error page. A slow phase is sent as an
+`effect_ui.slow_ms` distribution.
 
 The API Worker reports Effect failures through `ErrorReporter` in
 `apps/backend/src/handler.ts`. Store and transport failures reach Sentry. An

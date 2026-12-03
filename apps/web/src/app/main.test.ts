@@ -1,9 +1,12 @@
+import { Story } from 'effect/ui/testing'
 import { expect, test } from 'vitest'
-import { init, Message, update } from './main.ts'
+import { Main, Message } from './main.ts'
 
 test('the starter app updates its model through a message', () => {
-  const initial = init()
-  const result = update(initial.model, Message.ClickedContinue())
+  const story = Story.start(Main, {})
+  expect(story.model.ready).toBe(false)
 
-  expect(result.model.ready).toBe(true)
+  story.send(Message.ClickedContinue())
+
+  expect(story.model.ready).toBe(true)
 })
