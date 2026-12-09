@@ -1,0 +1,6 @@
+% A context and the wire contract fail with a declared error, never a bare `Error`.
+%
+% Declare a tagged error in `packages/rpc` and fail with `Effect.fail(new ApiError(...))`. A bare `Error` has no tag, so the handler cannot recover from it or answer it over RPC.
+ref(_, "Error", "call", File, Line),
+matchesRegex(File, "^(apps/backend/src/contexts|packages/rpc/src)/"),
+notMatchesRegex(File, "[.]test[.]ts$")

@@ -24,6 +24,9 @@ This repository is a pnpm monorepo for an Effect + Effect UI application deploye
 - The website Worker rate limit fails open when its binding is missing or throws.
 - Use only `tsrs` and `effect-tsgo tsrs` (the Effect-patched `tsrs` from `@effect/tsgo`) for diagnostics. Never run `tsc` or `tsgo`; do not add `typescript` or turn on `typeCheck` in `vite.config.ts`.
 - Effect diagnostics run in `pnpm typecheck`. `vp lint` stays on Vite+'s tsrs backend, so do not patch Oxlint.
+- Read `.repos/effect/LLMS.md` before writing Effect code, and copy patterns from `.repos/effect` instead of guessing. It is a read-only clone at the installed version from `pnpm vendor:effect`. Never import from it or edit it.
+- Effect code rules, enforced by `effect-tsgo` in `pnpm typecheck` and by semguard in `pnpm guard`: no `try/catch` or `throw` in `Effect.gen`, no `new Error` in contexts (fail with a declared error), no global `fetch`, `console`, `Date`, or `Math.random` inside Effects, and `Effect.run*` only at entry points. A violation is an error, so fix the code instead of suppressing the rule.
+- `effect/ui` stays in `apps/web`. Components under `src/app` read remote data through a Query and import no `effect/rpc` or `effect/http`. Import no stylesheet except `styles.css`.
 - Run `pnpm rename <name>` once, before the first feature, to replace the template's package scope and stack name.
 
 ## Commands
@@ -31,6 +34,7 @@ This repository is a pnpm monorepo for an Effect + Effect UI application deploye
 - `pnpm dev` runs the default Alchemy stack.
 - `pnpm check` runs Vite+ formatting, lint, and configured checks.
 - `pnpm guard` runs the semguard boundary rules in `.semguard/rules`. Change a rule and its entry in `docs/guardrails.md` together.
+- `pnpm vendor:effect` clones the Effect source into `.repos/effect`. `.agents/setup` runs it.
 - `pnpm typecheck`, `pnpm test`, and `pnpm build` run through Turbo.
 - `pnpm rename <name>` replaces the template's package scope and stack name.
 - `.agents/setup` prepares a fresh orb: Node 26, pnpm 12, `.env`, and dependencies.

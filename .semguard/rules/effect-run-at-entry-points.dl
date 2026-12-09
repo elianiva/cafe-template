@@ -1,0 +1,6 @@
+% `Effect.run*` belongs at an entry point: the browser entry, a Worker entry, a test, the Alchemy stack, or a script.
+%
+% Return the Effect and let the entry run it. Running one inside a context or component escapes the Layer, scope, and tracing that the entry provides.
+run_method("runPromise"). run_method("runPromiseExit"). run_method("runSync"). run_method("runSyncExit"). run_method("runFork"). run_method("runCallback").
+ts:method_call(_, Name, File, Line), run_method(Name),
+notMatchesRegex(File, "(^|/)(entry|worker)[.]ts$|[.]test[.]ts$|^alchemy[.]run[.]ts$|^scripts/")

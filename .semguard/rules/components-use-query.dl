@@ -1,0 +1,9 @@
+% A component loads remote data through an Effect UI Query, not a client it builds itself.
+%
+% Define the call in `src/platform` (see `rpc.ts`), expose it as a Query service, and read it from the component. Components under `src/app` import no `effect/rpc` or `effect/http`.
+client_module(T) :- ref(_, T, _, _, _), startsWith(T, "effect/rpc").
+client_module(T) :- ref(_, T, _, _, _), startsWith(T, "effect/http").
+ref(_, Target, _, File, Line),
+startsWith(File, "apps/web/src/app/"),
+notMatchesRegex(File, "[.]test[.]ts$"),
+client_module(Target)

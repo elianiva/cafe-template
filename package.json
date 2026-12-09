@@ -15,6 +15,7 @@
     "typecheck": "effect-tsgo tsrs --noEmit -p tsconfig.json && turbo run typecheck",
     "test": "turbo run test",
     "rename": "node scripts/rename.mjs",
+    "vendor:effect": "bash scripts/vendor-effect.sh",
     "deploy": "alchemy deploy --stage prod"
   },
   "devDependencies": {

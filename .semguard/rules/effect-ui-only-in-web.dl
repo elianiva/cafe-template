@@ -1,0 +1,5 @@
+% `effect/ui` is unstable and belongs to the browser app.
+%
+% Keep UI code under `apps/web/src`. A backend or contract module that needs UI types is crossing a boundary.
+ref(_, Target, _, File, Line), startsWith(Target, "effect/ui"),
+notMatchesRegex(File, "^apps/web/")

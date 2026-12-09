@@ -1,0 +1,5 @@
+% The web app styles through Panda's `css()`, so no stylesheet is imported but `styles.css`.
+%
+% Add the style to `css({ ... })` with tokens from `panda.config.ts`. `styles.css` only declares Panda's layers.
+ts:import(File, _, Target, _, Line),
+startsWith(File, "apps/web/src/"), endsWith(Target, ".css"), notEndsWith(Target, "styles.css")

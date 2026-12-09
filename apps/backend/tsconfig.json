@@ -11,8 +11,47 @@
             "options": {
               "allowedUnstableApis": ["effect/rpc", "effect/http", "effect/ErrorReporter"]
             }
+          },
+          {
+            "include": ["src/**/*.test.ts"],
+            "options": {
+              "diagnosticSeverity": {
+                "strictEffectProvide": "off"
+              }
+            }
           }
-        ]
+        ],
+        "diagnosticSeverity": {
+          "floatingEffect": "error",
+          "floatingEffectInVitest": "error",
+          "missingEffectError": "error",
+          "missingEffectContext": "error",
+          "tryCatchInEffectGen": "error",
+          "globalErrorInEffectFailure": "error",
+          "globalErrorInEffectCatch": "error",
+          "unknownInEffectCatch": "error",
+          "runEffectInsideEffect": "error",
+          "strictEffectProvide": "error",
+          "multipleEffectProvide": "error",
+          "nodeBuiltinImport": "error",
+          "anyUnknownInErrorContext": "error",
+          "schemaSyncInEffect": "error",
+          "abortControllerInEffect": "error",
+          "lazyPromiseInEffectSync": "error",
+          "globalFetchInEffect": "error",
+          "globalConsoleInEffect": "error",
+          "globalDateInEffect": "error",
+          "globalRandomInEffect": "error",
+          "globalTimersInEffect": "error",
+          "processEnvInEffect": "error",
+          "effectTryWithoutCatch": "error",
+          "catchUnfailableEffect": "error",
+          "returnEffectInGen": "error",
+          "extendsNativeError": "error",
+          "unsafeEffectTypeAssertion": "error",
+          "leakingRequirements": "error",
+          "scopeInLayerEffect": "error"
+        }
       }
     ]
   },

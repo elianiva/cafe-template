@@ -80,6 +80,9 @@ fi
 step 'Install workspace dependencies'
 pnpm install --frozen-lockfile --prefer-offline
 
+step 'Vendor the Effect source for reference'
+bash scripts/vendor-effect.sh
+
 step 'Verify the workspace tooling'
 test -x node_modules/.bin/tsrs
 test -x node_modules/.bin/effect-tsgo

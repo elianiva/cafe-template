@@ -1,0 +1,6 @@
+% Contexts and components do not call global `fetch`.
+%
+% Reach the network through the RPC client (`ApiRpc`) in the browser, or through a store interface a context defines. The website Worker entry may call `fetch`, since it proxies requests.
+ref(_, "fetch", "call", File, Line),
+matchesRegex(File, "^(apps/backend/src/contexts|apps/web/src/app)/"),
+notMatchesRegex(File, "[.]test[.]ts$")
