@@ -1,0 +1,9 @@
+% The wire contract is shared by both apps, so it imports neither of them.
+%
+% Move the shared piece into `packages/rpc`, or keep the dependency in the app.
+app_target(T) :- ref(_, T, _, _, _), startsWith(T, "apps/").
+app_target(T) :- ref(_, T, _, _, _), startsWith(T, "@template/web").
+app_target(T) :- ref(_, T, _, _, _), startsWith(T, "@template/backend").
+ref(_, Target, _, File, Line),
+startsWith(File, "packages/rpc/src/"),
+app_target(Target)

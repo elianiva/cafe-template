@@ -136,9 +136,9 @@ pnpm build
 
 `apps/backend/src/worker.test.ts` calls the API Worker through a real RPC client,
 so it fails when the contract, the path, or the handlers stop agreeing. It also
-drives a declared `ApiError` across the transport. `apps/backend/src/boundaries.test.ts`
-keeps host imports out of contexts, keeps backend code out of the browser, and
-keeps both apps out of the wire contract.
+drives a declared `ApiError` across the transport. `pnpm guard` runs the semguard
+rules in `.semguard/rules`. They keep host imports out of contexts, keep backend
+code out of the browser, and keep both apps out of the wire contract.
 
 `pnpm typecheck` also rejects unstable Effect APIs outside their tsconfig
 allowlist. If a new file needs one, add the narrowest matching entry to that

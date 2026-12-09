@@ -30,6 +30,7 @@ This repository is a pnpm monorepo for an Effect + Effect UI application deploye
 
 - `pnpm dev` runs the default Alchemy stack.
 - `pnpm check` runs Vite+ formatting, lint, and configured checks.
+- `pnpm guard` runs the semguard boundary rules in `.semguard/rules`. Change a rule and its entry in `docs/guardrails.md` together.
 - `pnpm typecheck`, `pnpm test`, and `pnpm build` run through Turbo.
 - `pnpm rename <name>` replaces the template's package scope and stack name.
 - `.agents/setup` prepares a fresh orb: Node 26, pnpm 12, `.env`, and dependencies.

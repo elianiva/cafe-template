@@ -1,0 +1,28 @@
+% A backend context stays platform-agnostic: it imports no Alchemy, Cloudflare, Sentry, or `platform` module, and names no Cloudflare type.
+%
+% Use `Effect.withSpan` for telemetry. Depend on a store interface the context defines;
+% implement it in `apps/backend/src/platform` and compose it in `handler.ts`.
+% `@cloudflare/workers-types` is ambient here, so a type such as `D1Database` needs no import to leak.
+host_target(T) :- ref(_, T, _, _, _), startsWith(T, "alchemy").
+host_target(T) :- ref(_, T, _, _, _), startsWith(T, "@alchemy.run/").
+host_target(T) :- ref(_, T, _, _, _), startsWith(T, "cloudflare:").
+host_target(T) :- ref(_, T, _, _, _), startsWith(T, "@cloudflare/").
+host_target(T) :- ref(_, T, _, _, _), startsWith(T, "@sentry/").
+host_target(T) :- ref(_, T, _, _, _), startsWith(T, "wrangler").
+host_target(T) :- ref(_, T, _, _, _), startsWith(T, "apps/backend/src/platform/").
+host_target(T) :- ref(_, T, _, _, _), contains(T, "/platform/").
+host_type("D1Database").
+host_type("R2Bucket").
+host_type("KVNamespace").
+host_type("DurableObjectState").
+host_type("DurableObjectStorage").
+host_type("DurableObjectNamespace").
+host_type("ExecutionContext").
+host_type("Fetcher").
+host_type("SqlStorage").
+host_type("AnalyticsEngineDataset").
+host_type("Ai").
+host_target(T) :- host_type(T).
+ref(_, To, _, File, Line),
+startsWith(File, "apps/backend/src/contexts/"),
+host_target(To)

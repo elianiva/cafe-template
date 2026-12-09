@@ -38,9 +38,9 @@ implements it with D1, R2, a Durable Object, or another binding. `handler.ts`
 supplies the implementation. `apps/backend/src/worker.ts` stays a thin runtime
 entry that builds the handler from its bindings and exports `fetch`.
 
-`apps/backend/src/boundaries.test.ts` enforces three directions: contexts do not
-import host adapters, the browser does not import backend code, and the wire
-contract does not import either app.
+Three semguard rules in `.semguard/rules` enforce three directions: contexts do
+not import host adapters, the browser does not import backend code, and the wire
+contract does not import either app. `pnpm guard` runs them.
 
 ## Rate limits
 

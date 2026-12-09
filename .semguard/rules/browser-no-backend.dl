@@ -1,0 +1,13 @@
+% The browser talks to the RPC contract in `packages/rpc`, never to the API Worker's code or a host adapter.
+%
+% Import schemas and errors from `@template/rpc`. Sentry is a browser SDK and stays allowed.
+browser_forbidden(T) :- ref(_, T, _, _, _), startsWith(T, "apps/backend/").
+browser_forbidden(T) :- ref(_, T, _, _, _), startsWith(T, "@template/backend").
+browser_forbidden(T) :- ref(_, T, _, _, _), startsWith(T, "alchemy").
+browser_forbidden(T) :- ref(_, T, _, _, _), startsWith(T, "@alchemy.run/").
+browser_forbidden(T) :- ref(_, T, _, _, _), startsWith(T, "cloudflare:").
+browser_forbidden(T) :- ref(_, T, _, _, _), startsWith(T, "@cloudflare/").
+browser_forbidden(T) :- ref(_, T, _, _, _), startsWith(T, "wrangler").
+ref(_, Target, _, File, Line),
+startsWith(File, "apps/web/src/"),
+browser_forbidden(Target)

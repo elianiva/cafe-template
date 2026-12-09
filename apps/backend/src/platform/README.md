@@ -14,5 +14,5 @@ Keep the adapter's public shape free of Cloudflare types when a context already
 defines the interface. A `D1Database` can satisfy a small structural
 `SqlRunner`, which keeps the context and its tests independent of the runtime.
 
-The boundary test in `../boundaries.test.ts` enforces the context side. It
+The `contexts-no-host-adapter` semguard rule enforces the context side. It
 allows host imports here and rejects them under `../contexts`.
