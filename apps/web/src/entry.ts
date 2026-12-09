@@ -16,8 +16,11 @@ addEventListener('vite:preloadError', () => {
   location.reload()
 })
 
+const root = document.getElementById('root')
+if (root === null) throw new Error('Missing #root element')
+
 const App = Layer.suspend(() =>
-  BrowserHost.mount(Main, {}, document.getElementById('root')!, {
+  BrowserHost.mount(Main, {}, root, {
     fallback: (_failure, h) =>
       h.main
         .class(styles.page)

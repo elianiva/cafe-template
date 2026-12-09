@@ -10,7 +10,7 @@ exclude = []
 
 [rules]
 # The rule packs semguard ships that are checked: `semguard rules --packs` lists them.
-packs = ["structure"]
+packs = ["typescript", "structure"]
 # Where the project's own rules are: one <rule>.dl file per rule.
 dir = ".semguard/rules"
 # Rules whose violations are reported but don't fail `semguard check`, rules that fail it,

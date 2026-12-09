@@ -60,7 +60,7 @@ const replacements = [
   ['template/web/', `${name}/web/`],
   ['Effect UI Template', title],
   ['Effect UI template', title],
-  ['https://template.test', `https://${name}.test`],
+  ['//template.test', `//${name}.test`],
   ['# Cafe', `# ${title}`],
 ]
 
@@ -79,21 +79,23 @@ const files = async (directory) => {
 }
 
 const sources = await files(root)
-const changed = []
 
-for (const source of sources) {
-  const path = relative(root, source)
-  if (skippedFiles.has(path)) continue
-  if (!textExtensions.has(path.slice(path.lastIndexOf('.')))) continue
+const renamed = await Promise.all(
+  sources.map(async (source) => {
+    const path = relative(root, source)
+    if (skippedFiles.has(path)) return undefined
+    if (!textExtensions.has(path.slice(path.lastIndexOf('.')))) return undefined
 
-  const before = await readFile(source, 'utf8')
-  let after = before
-  for (const [from, to] of replacements) after = after.replaceAll(from, to)
-  if (after === before) continue
+    const before = await readFile(source, 'utf8')
+    let after = before
+    for (const [from, to] of replacements) after = after.replaceAll(from, to)
+    if (after === before) return undefined
 
-  changed.push(path)
-  if (!dryRun) await writeFile(source, after)
-}
+    if (!dryRun) await writeFile(source, after)
+    return path
+  }),
+)
+const changed = renamed.filter((path) => path !== undefined)
 
 if (changed.length === 0) {
   console.log(`No template names found.`)
